@@ -1,12 +1,16 @@
 [versions]
 androidDocumentationPlugin = "2.0.0"
 pedro = "3.0.0"
+junit = "5.11.4"
 
 [libraries]
 android-documentation = { module = "org.jetbrains.dokka:android-documentation-plugin", version.ref = "androidDocumentationPlugin" }
 core = { module = "com.pedropathing:core", version.ref = "pedro" }
 annotations = { group = "org.jetbrains", name = "annotations", version = "23.0.0" }
 dokka-java = "org.jetbrains.dokka:kotlin-as-java-plugin:2.0.0"
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
 [bundles]
 docs = ["dokka-java", "android-documentation"]

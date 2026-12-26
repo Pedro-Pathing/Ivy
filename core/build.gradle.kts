@@ -12,6 +12,14 @@ java {
 dependencies {
     compileOnly(libs.annotations)
     dokkaPlugin(libs.bundles.docs)
+
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 val dokkaJar = tasks.register<Jar>("dokkaJar") {

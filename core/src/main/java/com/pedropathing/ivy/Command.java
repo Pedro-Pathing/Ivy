@@ -22,7 +22,10 @@ import static com.pedropathing.ivy.groups.Groups.*;
  * @author Davis Luxenberg
  */
 public interface Command {
-    Command NOOP = build();
+    /**
+     * A command that does nothing and finishes immediately
+     */
+    Command NOOP = build().setDone(() -> true);
 
     static CommandBuilder build() {
         return new CommandBuilder();
