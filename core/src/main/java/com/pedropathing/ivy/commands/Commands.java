@@ -89,7 +89,7 @@ public final class Commands {
      * @param commands a map of conditions to commands (first matching condition wins)
      * @return a new Branch command
      */
-    public static CommandBuilder branch(LinkedHashMap<BooleanSupplier, Command> commands) {
+    public static CommandBuilder branch(LinkedHashMap<BooleanSupplier, ? extends Command> commands) {
         return new Branch(commands);
     }
 
@@ -111,7 +111,7 @@ public final class Commands {
      * @param <T>           the enum type
      * @return a new Match command
      */
-    public static <T extends Enum<T>> CommandBuilder match(Supplier<T> stateSupplier, EnumMap<T, Command> cases) {
+    public static <T extends Enum<T>> CommandBuilder match(Supplier<T> stateSupplier, EnumMap<T, ? extends Command> cases) {
         return new Match<>(stateSupplier, cases);
     }
 

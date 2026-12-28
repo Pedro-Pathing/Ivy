@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * @author Kabir Goyal
  */
 class Branch extends CommandBuilder {
-    private final LinkedHashMap<BooleanSupplier, Command> commands;
+    private final LinkedHashMap<BooleanSupplier, ? extends Command> commands;
     private Command selected;
 
     /**
@@ -32,7 +32,7 @@ class Branch extends CommandBuilder {
      *                 The order of insertion determines the priority of the
      *                 commands.
      */
-    public Branch(LinkedHashMap<BooleanSupplier, Command> commands) {
+    public Branch(LinkedHashMap<BooleanSupplier, ? extends Command> commands) {
         this.commands = commands;
 
         requiring(
@@ -45,7 +45,7 @@ class Branch extends CommandBuilder {
 
         setStart(() -> {
             selected = null;
-            for (Map.Entry<BooleanSupplier, Command> entry : commands.entrySet()) {
+            for (Map.Entry<BooleanSupplier, ? extends Command> entry : commands.entrySet()) {
                 if (entry.getKey().getAsBoolean()) {
                     selected = entry.getValue();
                     selected.start();
