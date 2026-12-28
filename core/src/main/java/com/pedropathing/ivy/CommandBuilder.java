@@ -60,10 +60,15 @@ public class CommandBuilder implements Command {
                 InterruptedBehavior.END,
                 BlockedBehavior.CANCEL,
                 ConflictBehavior.OVERRIDE,
-                EMPTY_RUNNABLE,
-                EMPTY_RUNNABLE,
-                EMPTY_BOOLEAN_SUPPLIER,
-                EMPTY_END_CONDITION_CONSUMER
+                // Inline lambdas rather than static fields: Command.NOOP is built while this class may
+                // still be initializing, when its static fields would still be null.
+                () -> {
+                },
+                () -> {
+                },
+                () -> false,
+                condition -> {
+                }
         );
     }
 
@@ -111,15 +116,6 @@ public class CommandBuilder implements Command {
     public final void end(EndCondition endCondition) {
         end.accept(endCondition);
     }
-
-    private static final Runnable EMPTY_RUNNABLE = () -> {
-    };
-
-    private static final BooleanSupplier EMPTY_BOOLEAN_SUPPLIER = () -> false;
-
-    private static final Consumer<EndCondition> EMPTY_END_CONDITION_CONSUMER = condition -> {
-    };
-
 
     /**
      * Sets the runnable to execute when the command starts.
