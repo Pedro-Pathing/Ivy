@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
  */
 class Match<T extends Enum<T>> extends CommandBuilder {
     private final Supplier<T> stateSupplier;
-    private final EnumMap<T, Command> cases;
+    private final EnumMap<T, ? extends Command> cases;
     private Command selected;
 
     /**
@@ -27,7 +27,7 @@ class Match<T extends Enum<T>> extends CommandBuilder {
      *                      provides the current enum state
      * @param cases         an EnumMap mapping enum branches to commands
      */
-    public Match(Supplier<T> stateSupplier, EnumMap<T, Command> cases) {
+    public Match(Supplier<T> stateSupplier, EnumMap<T, ? extends Command> cases) {
         this.stateSupplier = stateSupplier;
         this.cases = cases;
 
