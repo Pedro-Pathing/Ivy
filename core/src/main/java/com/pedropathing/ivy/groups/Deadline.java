@@ -5,7 +5,7 @@ import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.behaviors.EndCondition;
 
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  * @version 1.0
  */
 class Deadline extends CommandBuilder {
-    private final Map<Command, Boolean> commands = new HashMap<>();
+    private final Map<Command, Boolean> commands = new LinkedHashMap<>();
     private boolean deadlineCompleted = false;
 
     /**
